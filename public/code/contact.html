@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Flowers</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="script.js"></script>
+    <script>
+        function goHome() {
+            window.location.href = "head.html";
+        }
+    </script>
+</head>
+<body id="page">
+    <header>
+        <div class="header">
+            <ul>
+                <li><a href="head.html">ГОЛОВНА</a></li>
+                <li><a href="catalog.html">КАТАЛОГ</a></li>
+                <li><a href="head.html">
+                    <img src="../img/logo.jpg" alt="Логотип">
+                </a></li>
+                <li><a href="cart.html">ЗАМОВИТИ</a></li>
+                <li><a href="contact.html">КОНТАКТИ</a></li>
+            </ul>
+        </div>
+    </header>
+<main> 
+<div class="bgfon">
+<h2>Чекаємо твого дзвінка, а краще - візиту!</h2>
+<div class="contact1">
+    <div class="adres">
+        <img src="../img/adres.png" width="20px" height="20px" title="adress">
+        <p>м. Вінниця, вул. Соборна, 82</p>
+    </div>
+    <div class="num">
+        <img src="../img/call.png" width="20px" height="20px" title="call">
+        <p>0971382110</p>
+    </div>
+</div>
+<div class="contact2">
+    <div class="adres">
+        <img src="../img/adres.png" width="20px" height="20px" title="adress">
+        <p>м. Вінниця, вул. Келецька, 118</p>
+    </div>
+    <div class="num">
+        <img src="../img/call.png" width="20px" height="20px" title="call">
+        <p>0971382111</p>
+    </div>
+</div>
+<img id="logocontact" src="..//img/logo.jpg" title="logo">
+</div> 
+<button id="home-btn" onclick="goHome()">повернутися на головну</button>
+</main> 
+<a href="cart.html">
+        <div class="cart-button" id="cart-button">
+            <span id="cart-count">0</span>
+        </div>
+    </a>
+<footer>
+    <div class="footercl">
+        <div class="site-links">
+            <h3 id="footer-links-title">Розділи сайту</h3>
+            <ul>
+                <li><a href="head.html">головна</a></li>
+                <li><a href="catalog.html">каталог</a></li>
+                <li><a href="contact.html">контакти</a></li>
+            </ul>
+        </div>
+        <div class="contacts">
+            <h3 id="footer-visit-title">Завітайте</h3>
+            <ul>
+                <li>📍м. Вінниця, вул. Келецька, 118</li>
+                <li>📍м. Вінниця, вул. Соборна, 82</li>
+            </ul>
+        </div>
+        <div class="contact-info">
+            <h3>Зв'яжіться</h3>
+            <ul>
+                <li>💌 0971382110</li>
+                <li>💌 0971382111</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

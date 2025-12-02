@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Flowers</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script>
+    let originalOrder = [];
+    let allFlowerCells = [];
+
+window.addEventListener("DOMContentLoaded", () => {
+    allFlowerCells = Array.from(document.querySelectorAll("table td"));
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const tbody = document.querySelector("table tbody");
+    originalOrder = Array.from(tbody.querySelectorAll("tr")).map(row => row.cloneNode(true));
+    
+    // Завантажуємо кількість товарів з localStorage при завантаженні сторінки
+    updateCartCount();
+});
+
+function toggleSortMenu() {
+    const menu = document.getElementById("sortMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function sortTable(ascending) {
+    const tbody = document.querySelector("table tbody");
+    let rows = Array.from(tbody.querySelectorAll("tr"));
+    let items = [];
+    
+    rows.forEach(row => {
+        let cells = Array.from(row.querySelectorAll("td"));
+        cells.forEach(cell => {
+            let priceText = cell.innerText.match(/(\d+) грн/);
+            let price = priceText ? parseInt(priceText[1]) : 0;
+            items.push({ cell, price });
+        });
+    });
+    
+    items.sort((a, b) => ascending ? a.price - b.price : b.price - a.price);
+    
+    tbody.innerHTML = "";
+    for (let i = 0; i < rows.length; i++) {
+        let newRow = document.createElement("tr");
+        for (let j = 0; j < 3; j++) {
+            let item = items[i * 3 + j];
+            if (item) newRow.appendChild(item.cell);
+        }
+        tbody.appendChild(newRow);
+    }
+    document.getElementById("sortMenu").style.display = "none";
+}
+
+function resetSort() {
+    const tbody = document.querySelector("table tbody");
+    tbody.innerHTML = "";
+    originalOrder.forEach(row => tbody.appendChild(row.cloneNode(true)));
+    document.getElementById("sortMenu").style.display = "none";
+}
+
+// Функція для сортування за типом квітів
+function sortByFlowerType(flowerType) {
+    const tbody = document.querySelector("table tbody");
+
+    // Фільтруємо тільки з оригінальних, повних даних
+    const filteredCells = allFlowerCells.filter(cell => {
+        const types = cell.dataset.type?.split(",").map(t => t.trim().toUpperCase()) || [];
+        return types.includes(flowerType.toUpperCase());
+    });
+
+    // Очищаємо таблицю
+    tbody.innerHTML = "";
+
+    // Створюємо нові рядки по 3 квітки
+    for (let i = 0; i < filteredCells.length; i += 3) {
+        const newRow = document.createElement("tr");
+        for (let j = 0; j < 3; j++) {
+            if (filteredCells[i + j]) {
+                newRow.appendChild(filteredCells[i + j].cloneNode(true));
+            }
+        }
+        tbody.appendChild(newRow);
+    }
+
+    // Ховаємо меню (опціонально)
+    document.getElementById("filterMenu")?.classList.add("hidden");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const tbody = document.querySelector("table tbody");
+    originalOrder = Array.from(tbody.querySelectorAll("tr")).map(row => row.cloneNode(true));
+    
+    updateCartCount();
+
+    const modal = document.getElementById("modal");
+    const span = document.getElementsByClassName("close")[0];
+
+    const flowerData = {
+        "ПІОН РОЖЕВИЙ": {origin: "Китай", care: "Помірний полив, напівтінь", season: "Травень-червень", size: "15-20 см"},
+        "БІЛА ТРОЯНДА": {origin: "Нідерланди", care: "Регулярний полив, сонце", season: "Квітень-жовтень", size: "10-15 см"},
+        "ПІОНОВИДНА ТРОЯНДА": {origin: "Кенія", care: "Сонце, поливати кожні 2 дні", season: "Рік круглий", size: "12-18 см"},
+        "ПІОН ПИШНОВИДНИЙ": {origin: "Китай", care: "Тінь, полив помірний", season: "Травень-червень", size: "18-25 см"},
+        "БУКЕТ 13 ПІОНІВ": {origin: "Франція", care: "Легка вологість", season: "Весна", size: "30-40 см"},
+        "КУЩОВА ТРОЯНДА": {origin: "Еквадор", care: "Помірний полив, сонце", season: "Рік круглий", size: "8-12 см"},
+        "ТЮЛЬПАН": {origin: "Нідерланди", care: "Сонячне місце", season: "Березень-травень", size: "20-30 см"},
+        "БУКЕТ РАНУНКУЛЮСІВ": {origin: "Італія", care: "Тінь, зволоження", season: "Березень-травень", size: "25-35 см"},
+        "БУКЕТ ПІОНІВ": {origin: "Франція", care: "Тінь, помірний полив", season: "Весна", size: "30-40 см"},
+        "БУКЕТ КУЩОВИХ ТРОЯНД": {origin: "Колумбія", care: "Сонце, волога", season: "Рік круглий", size: "35-50 см"},
+        "РАНУНКУЛЮС": {origin: "Італія", care: "Півтінь, регулярний полив", season: "Березень-травень", size: "25-30 см"},
+        "КОЛЬОРОВІ ТЮЛЬПАНИ": {origin: "Нідерланди", care: "Світло, помірний полив", season: "Березень-травень", size: "20-30 см"},
+        "ТРОЯНДА": {origin: "Кенія", care: "Регулярний полив, сонце", season: "Квітень-жовтень", size: "15-20 см"},
+        "ТРОЯНДИ У КОРОБЦІ": {origin: "Колумбія", care: "Помірний полив", season: "Рік круглий", size: "40-50 см"},
+    };
+
+    // Додаємо обробник на кожне зображення
+    document.querySelectorAll("td img").forEach(img => {
+        img.addEventListener("click", () => {
+            const flowerName = img.parentElement.querySelector('b').innerText.trim();
+            const info = flowerData[flowerName];
+
+            if (info) {
+                document.getElementById("flower-name").innerText = flowerName;
+                document.getElementById("origin").innerText = info.origin;
+                document.getElementById("care").innerText = info.care;
+                document.getElementById("season").innerText = info.season;
+                document.getElementById("size").innerText = info.size;
+            } else {
+                document.getElementById("flower-name").innerText = flowerName;
+                document.getElementById("origin").innerText = "Невідомо";
+                document.getElementById("care").innerText = "Невідомо";
+                document.getElementById("season").innerText = "Невідомо";
+                document.getElementById("size").innerText = "Невідомо";
+            }
+
+            modal.style.display = "block";
+        });
+    });
+
+    span.onclick = function() {
+      modal.style.display = "none";
+    };
+
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    };
+});
+
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById("cart-count").textContent = cart.length;
+}
+
+function addToCart(event) {
+    const button = event.target;
+    const productElement = button.closest('td');
+
+    // Дані товару
+    const name = productElement.querySelector('b:first-of-type').textContent;
+    const priceText = productElement.innerText.match(/(\d+) грн/)[0];
+    const price = parseInt(priceText);
+    const img = productElement.querySelector('img');
+
+    // Клон зображення для анімації
+    const flyImg = img.cloneNode(true);
+    flyImg.classList.add('fly-image');
+
+    const imgRect = img.getBoundingClientRect();
+    flyImg.style.position = 'fixed';
+    flyImg.style.left = imgRect.left + 'px';
+    flyImg.style.top = imgRect.top + 'px';
+    flyImg.style.width = img.offsetWidth + 'px';
+    flyImg.style.height = img.offsetHeight + 'px';
+    flyImg.style.transition = 'all 1s ease';
+    flyImg.style.zIndex = 1000;
+    flyImg.style.pointerEvents = 'none';
+
+    document.body.appendChild(flyImg);
+
+    const cartIcon = document.getElementById('cart-button');
+    const cartRect = cartIcon.getBoundingClientRect();
+    const targetX = cartRect.left + cartRect.width / 2 - flyImg.offsetWidth / 2;
+    const targetY = cartRect.top + cartRect.height / 2 - flyImg.offsetHeight / 2;
+
+    // Запускаємо анімацію "польоту"
+    setTimeout(() => {
+        flyImg.style.left = targetX + 'px';
+        flyImg.style.top = targetY + 'px';
+        flyImg.style.transform = 'scale(0.3)';
+        flyImg.style.opacity = '0.7';
+    }, 10);
+
+    // Після анімації додаємо товар до кошика і оновлюємо лічильник
+    setTimeout(() => {
+        flyImg.remove();
+
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.push({ name, price, image: img.src });
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        updateCartCount();
+    }, 1000);
+}
+
+// При завантаженні сторінки оновлюємо лічильник кошика
+document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header">
+            <ul>
+                <li><a href="head.html">ГОЛОВНА</a></li>
+                <li><a href="catalog.html">КАТАЛОГ</a></li>
+                <li><a href="head.html">
+                    <img src="/img/logo.jpg" alt="Логотип">
+                </a></li>
+                <li><a href ="cart.html">ЗАМОВИТИ</a></li>
+                <li><a href="contact.html">КОНТАКТИ</a></li>
+            </ul>
+        </div>
+    </header>
+<main>
+    <div class="buttondiv2">
+        <button class="sort-btn" onclick="toggleSortMenu()">Сортувати ↑↓</button>
+        <button class="filter-btn" id="toggleFilterBtn" title="filtr"></button>
+        <div id="sortMenu" class="sort-menu">
+            <button onclick="sortTable(true)">За зростанням ціни</button>
+            <button onclick="sortTable(false)">За спаданням ціни</button>
+            <button onclick="resetSort()">За популярністю</button>
+        </div>
+        </div>
+    <!-- Додаємо контейнер для кнопок фільтрації за типом квітів -->
+    <div id="filterContainer" class="filter-container hidden">
+        <button class="flower-type-btn" onclick="sortByFlowerType('ТРОЯНДИ')">
+             <img src="img/rosefiltr.jpg" alt="Троянди">
+             <span>троянди</span>
+        </button>
+        <button class="flower-type-btn" onclick="sortByFlowerType('ПІОНИ')">
+            <img src="img/pionyfiltr.jpg" alt="піони">
+             <span>піони</span>
+        </button>
+        <button class="flower-type-btn" onclick="sortByFlowerType('ТЮЛЬПАНИ')">
+            <img src="img/tulipfilter.jpg" alt="тюльпани">
+             <span>тюльпани</span>
+        </button>
+        <button class="flower-type-btn" onclick="sortByFlowerType('РАНУНКУЛЮСИ')">
+            <img src="img/ranunkfiltr.jpeg" alt="ранункулюси">
+             <span>ранункулюси</span>
+        </button>
+        <button class="flower-type-btn" onclick="sortByFlowerType('БУКЕТИ')">
+            <img src="img/buketfiltr.jpg" alt="букети">
+             <span>букети</span>
+        </button>
+        <button class="flower-type-btn" onclick="resetSort()">
+            <img src="img/girltulip.jpg" alt="усі квіти">
+             <span>всі квіти</span>
+        </button>
+    </div>
+
+
+<br>
+    <table>
+        <tbody>
+            <tr>
+                <td data-type="ПІОНИ"><img src="./img/tablepiony2.jpg" alt="Піон рожевий" title="Піон рожевий"><br><b id="pionpink">ПІОН РОЖЕВИЙ</b><br>180 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="ТРОЯНДИ"><img src="./img/tablerose4.jpg" alt="Біла троянда" title="Біла троянда"><br><b id="whiterose">БІЛА ТРОЯНДА</b><br>120 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="ТРОЯНДИ"><img src="./img/tablerose1.jpg" alt="Піоновидна троянда" title="Піоновидна троянда"><br><b id="pionrose">ПІОНОВИДНА ТРОЯНДА</b><br>100 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+            </tr>
+            <tr>
+                <td data-type="ПІОНИ"><img src="./img/tablepiony1.jpg" alt="Піон пишновидний" title="Піон пишновидний"><br><b id="pionpysh">ПІОН ПИШНОВИДНИЙ</b><br>120 грн <br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="БУКЕТИ, ПІОНИ"><img src="./img/tablepiony3.jpg" alt="Букет з 13 піонів" title="Букет з 13 піонів"><br><b id="pion13">БУКЕТ 13 ПІОНІВ</b><br>2340 грн <br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="ТРОЯНДИ"><img src="./img/tablerose5.jpg" alt="Айворі кущова троянда" title="Айворі кущова троянда"><br><b id="kushrose">КУЩОВА ТРОЯНДА</b><br>80 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+            </tr>
+            <tr>
+                <td data-type="ТРОЯНДИ"><img src="./img/tablerose2.jpg" alt="Біла кущова троянда" title="Біла кущова троянда"><br><b id="kushrose2">КУЩОВА ТРОЯНДА</b><br>90 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="ТЮЛЬПАНИ"><img src="./img/tabletulips2.jpg" alt="Рожевий тюльпан" title="Рожевий тюльпан"><br><b id="tulip">ТЮЛЬПАН</b><br>70 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="БУКЕТИ, РАНУНКУЛЮСИ"><img src="./img/ranunk2.jpg" alt="Букет ранункулюсів" title="Букет ранункулюсів"><br><b id="ran1">БУКЕТ РАНУНКУЛЮСІВ</b><br>2000 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+            </tr>
+            <tr>
+                <td data-type="БУКЕТИ, ПІОНИ"><img src="./img/tablebuket2.jpg" alt="Букет піонів мікс" title="Букет піонів мікс"><br><b id="bukpion">БУКЕТ ПІОНІВ</b><br>90 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="БУКЕТИ, ТРОЯНДИ"><img src="./img/tablebuket1.jpg" alt="Букет кущових троянд" title="Букет кущових троянд"><br><b id="bukkushrose">БУКЕТ КУЩОВИХ ТРОЯНД</b><br>6000 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="РАНУНКУЛЮСИ"><img src="./img/ranunk1.jpg" alt="Рожевий ранункулюс" title="Рожевий ранункулюс"><br><b id="ran2">РАНУНКУЛЮС</b><br>120 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+            </tr>
+            <tr>
+                <td data-type="ТЮЛЬПАНИ"><img src="./img/tabletulips.jpg" alt="Різнокольорові тюльпани" title="Різнокольорові тюльпани"><br><b id="tulip2">КОЛЬОРОВІ ТЮЛЬПАНИ</b><br>60 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="ТРОЯНДИ"><img src="./img/tablerose3.jpg" alt="Троянда рожева" title="Троянда рожева"><br><b id="roses">ТРОЯНДА</b><br> 70 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+                <td data-type="БУКЕТИ, ТРОЯНДИ"><img src="./img/tablerose6.jpg" alt="Композиція троянд у коробці" title="Композиція троянд у коробці"><br><b id="roseinbox">ТРОЯНДИ У КОРОБЦІ</b><br>2300 грн<br><br><b><button title="У кошик" class="cbut" onclick="addToCart(event, this)"></button></b></td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a href="cart.html">
+        <div class="cart-button" id="cart-button">
+            <span id="cart-count">0</span>
+        </div>
+    </a>
+</main>
+<footer>
+    <div class="footercl">
+        <div class="site-links">
+            <h3 id="footer-links-title">Розділи сайту</h3>
+            <ul>
+                <li><a href="head.html">головна</a></li>
+                <li><a href="catalog.html">каталог</a></li>
+                <li><a href="contact.html">контакти</a></li>
+            </ul>
+        </div>
+        <div class="contacts">
+            <h3 id="footer-visit-title">Завітайте</h3>
+            <ul>
+                <li>📍м. Вінниця, вул. Келецька, 118</li>
+                <li>📍м. Вінниця, вул. Соборна, 82</li>
+            </ul>
+        </div>
+        <div class="contact-info">
+            <h3>Зв'яжіться</h3>
+            <ul>
+                <li>💌 0971382110</li>
+                <li>💌 0971382111</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="flower-name"></h2>
+            <p><strong>Походження:</strong> <span id="origin"></span></p>
+            <p><strong>Догляд:</strong> <span id="care"></span></p>
+            <p><strong>Сезон цвітіння:</strong> <span id="season"></span></p>
+            <p><strong>Розмір:</strong> <span id="size"></span></p>
+        </div>
+    </div>
+
+<script>
+  const toggleBtn = document.getElementById('toggleFilterBtn');
+  const filterContainer = document.querySelector('.filter-container');
+
+  toggleBtn.addEventListener('click', () => {
+    filterContainer.classList.toggle('hidden');
+  });
+</script>
+</body>
+</html>

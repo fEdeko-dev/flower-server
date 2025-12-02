@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Flowers</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const images = [
+                "./img/1.jpg",
+                "./img/matcha.jpg",
+                "./img/greenflower.jpg",
+                "./img/girltulip.jpg",
+                "./img/tulip.jpg",
+                "./img/ranunk1.jpg",
+                "./img/girl.jpg",
+                "./img/donats.jpg",
+                "./img/rose.jpg",
+                "./img/piony2.jpg"
+            ];
+
+            const container = document.getElementById("image-container");
+
+            // Додаємо зображення до контейнера
+            images.forEach(src => {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = "Image";
+                container.appendChild(img);
+            });
+        });
+function openFlowersPage() {
+    window.location.href = 'catalog.html'; // Вкажи тут правильну адресу сторінки
+}
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header">
+            <ul>
+                <li><a href="head.html">ГОЛОВНА</a></li>
+                <li><a href="catalog.html">КАТАЛОГ</a></li>
+                <li><a href="head.html">
+                    <img src="./img/logo.jpg" alt="Логотип">
+                </a></li>
+                <li><a id="headerzamoviti" href="cart.html">ЗАМОВИТИ</a></li>
+                <li><a href="contact.html">КОНТАКТИ</a></li>
+            </ul>
+        </div>
+    </header>
+    <br>
+    <div class="scrollpictures" id="image-container">
+        <!-- Зображення будуть додаються через JavaScript -->
+    </div>
+
+    <div class="buttondiv">
+        <button id="flowers-button" onclick="openFlowersPage()">квіти тут</button>
+    </div>
+    <main id="mainlogo">
+        <hr>
+        <img id="logohead" src="./img/logo.jpg" alt="logo" title="logo">
+        <hr>
+        <br>
+        <br>
+        <div class="about">
+            <p id="about-text">Наша команда відчуває глибоку любов до квітів та розуміє їхню неймовірну роль у великому місті.<br>
+                Ми віримо, що кожен букет може виражати почуття та емоції, які характерні для сучасних людей. 
+                У нашій роботі <br> ми об'єднуємо креативність, стиль та новаторський підхід, щоб створювати унікальні 
+                букети, які доповнюють <br> сучасний образ життя. Дозвольте нам втілити ваші ідеї та емоції у наших 
+                букетах. <br> <a>До зустрічі у світі квітів!</a></p>
+        </div>
+        <br>
+        <br>  
+        <div class="cart-button" id="cart-button">
+            <span id="cart-count">0</span>
+        </div>
+    </main>
+    <footer>
+        <div class="footercl">
+            <div class="site-links">
+                <h3 id="footer-links-title">Розділи сайту</h3>
+                <ul>
+                    <li><a href="head.html">головна</a></li>
+                    <li><a href="catalog.html">каталог</a></li>
+                    <li><a href="contact.html">контакти</a></li>
+                </ul>
+            </div>
+            <div class="contacts">
+                <h3 id="footer-visit-title">Завітайте</h3>
+                <ul>
+                    <li>📍м. Вінниця, вул. Келецька, 118</li>
+                    <li>📍м. Вінниця, вул. Соборна, 82</li>
+                </ul>
+            </div>
+            <div class="contact-info">
+                <h3>Зв'яжіться</h3>
+                <ul>
+                    <li>💌 0971382110</li>
+                    <li>💌 0971382111</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

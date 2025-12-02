@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom Flowers</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+  </script>
+
+</head>
+<body id="page">
+  <header>
+    <div class="header">
+      <ul>
+        <li><a href="head.html">ГОЛОВНА</a></li>
+        <li><a href="catalog.html">КАТАЛОГ</a></li>
+        <li>
+          <a href="head.html">
+            <img src="../img/logo.jpg" alt="Логотип" />
+          </a>
+        </li>
+        <li><a href="cart.html">ЗАМОВИТИ</a></li>
+        <li><a href="contact.html">КОНТАКТИ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Всередині <main> -->
+<main>
+  <div class="bgfon">
+    <form action="http://localhost:3000/submit-order" method="post" id="orderForm">
+      <div class="form-group">
+        <label for="name">Ваше ім'я:</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+      <div class="form-group">
+        <label for="number">Ваш номер:</label>
+        <input type="number" id="number" name="number" required maxlength="12"  />
+      </div>
+      <div class="form-group">
+        <label for="email">Ваша пошта:</label>
+        <input type="email" id="email" name="email" />
+      </div>
+      <div class="form-group">
+        <label for="adress">Адреса доставки:</label>
+        <input type="text" id="adress" name="adress" placeholder="Куди доставити" />
+      </div>
+      <div class="divider"><span>або</span></div>
+      <div class="form-group">
+        <label for="pick">Оберіть точку самовивозу:</label>
+        <select id="pick" name="pick">
+          <option value="1">-</option>
+          <option value="2">вул. Келецька, 18</option>
+          <option value="3">вул. Соборна, 82</option>
+        </select>
+      </div>
+
+      <!-- Приховане поле з вмістом кошика -->
+      <input type="hidden" name="cartData" id="cartData" />
+
+      <br>
+      <div class="btn">
+        <button class="formbut" type="button" onclick="openPage()">перейти на головну</button>
+        <input class="formbut" type="submit" value="надіслати" />
+      </div>
+    </form>
+  </div>
+
+<script>
+  // Виведення кошика з localStorage
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  const cartDataField = document.getElementById("cartData");
+
+  // Генеруємо order_id (унікальний для всього замовлення)
+  const orderId = Date.now(); // Простіше рішення, можна UUID
+
+  // Створення структури cartData з total_price для кожного товару
+  const cartData = cart.map(item => ({
+    productName: item.name,
+    quantity: item.quantity,
+    price: item.price,
+    total_price: item.quantity * item.price,
+    order_id: orderId // додай до кожного товару одне й те саме order_id
+  }));
+
+  // Записуємо cartData у приховане поле
+  cartDataField.value = JSON.stringify(cartData);
+
+  
+
+  // Підтвердження перед надсиланням
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("orderForm");
+    form.addEventListener("submit", function (event) {
+      const confirmAction = confirm("Бажаєте надіслати дані?");
+      if (!confirmAction) {
+        event.preventDefault();
+        console.log("Користувач скасував надсилання.");
+      } else {
+        console.log("Користувач надіслав дані.");
+      }
+    });
+  });
+
+  function openPage() {
+    window.location.href = "head.html";
+  }
+</script>
+
+</main>
+
+
+
+
+<footer>
+  <div class="footercl">
+    <div class="site-links">
+      <h3 id="footer-links-title">Розділи сайту</h3>
+      <ul>
+        <li><a href="head.html">головна</a></li>
+        <li><a href="catalog.html">каталог</a></li>
+        <li><a href="contact.html">контакти</a></li>
+      </ul>
+    </div>
+    <div class="contacts">
+      <h3 id="footer-visit-title">Завітайте</h3>
+      <ul>
+        <li>📍м. Вінниця, вул. Келецька, 118</li>
+        <li>📍м. Вінниця, вул. Соборна, 82</li>
+      </ul>
+    </div>
+    <div class="contact-info">
+      <h3>Зв'яжіться</h3>
+      <ul>
+        <li>💌 0971382110</li>
+        <li>💌 0971382111</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

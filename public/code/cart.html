@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошик - Bloom Flowers</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="script.js"></script>
+</head>
+<body id="page">
+    <header>
+        <div class="header">
+            <ul>
+                <li><a href="head.html">ГОЛОВНА</a></li>
+                <li><a href="catalog.html">КАТАЛОГ</a></li>
+                <li><a href="head.html">
+                    <img src="../img/logo.jpg" alt="Логотип">
+                </a></li>
+                <li><a href="cart.html">ЗАМОВИТИ</a></li>
+                <li><a href="contact.html">КОНТАКТИ</a></li>
+            </ul>
+        </div>
+    </header>
+<main>
+    <div class="cart-container" id="cartContainer">
+        <h2>Ваш кошик</h2>
+        <div id="cartItems"></div>
+        <div class="cart-summary">
+    <div class="left-actions">
+        <a href="catalog.html" class="continue-shopping">Обрати ще</a>
+        <a href="order.html" class="order">Продовжити</a>
+    </div>
+
+    <div class="right-summary">
+        <div id="total" class="total"></div>
+        <button class="clear-cart" onclick="clearCart()">Очистити кошик</button>
+    </div>
+</div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    
+        function renderCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const totalDiv = document.getElementById('total');
+    
+            cartItemsDiv.innerHTML = '';
+    
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p class="empty-cart">Ваш кошик порожній.</p>';
+                totalDiv.textContent = '';
+            } else {
+                let totalPrice = 0;
+    
+                cart.forEach((item, index) => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'cart-item';
+    
+                    if (!item.quantity) item.quantity = 1; // якщо не було кількості, ставимо 1
+    
+                    itemDiv.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <div><b>${item.name}</b></div>
+                            <div class="cart-item-price">${item.price} грн за 1 шт.</div>
+                        </div>
+                        <div class="quantity-control">
+                            <button onclick="changeQuantity(${index}, -1)">-</button>
+                            <div class="quantity-number">${item.quantity}</div>
+                            <button onclick="changeQuantity(${index}, 1)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeItem(${index})">Видалити</button>
+                    `;
+    
+                    cartItemsDiv.appendChild(itemDiv);
+                    totalPrice += item.price * item.quantity;
+                });
+    
+                totalDiv.textContent = `Загальна сума: ${totalPrice} грн`;
+            }
+        }
+    
+        function changeQuantity(index, delta) {
+            cart[index].quantity = (cart[index].quantity || 1) + delta;
+            if (cart[index].quantity < 1) cart[index].quantity = 1;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+    
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+    
+        function clearCart() {
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+    
+        renderCart();
+
+        // Виведення підсумку замовлення
+  const summaryDiv = document.getElementById("orderSummary");
+  if (cart.length > 0) {
+    let html = "<h3>Ваше замовлення:</h3><ul>";
+    let total = 0;
+    cart.forEach(item => {
+      const itemTotal = item.quantity * item.price;
+      html += `<li>${item.name} — ${item.quantity} шт × ${item.price} грн = ${itemTotal} грн</li>`;
+      total += itemTotal;
+    });
+    html += `</ul><strong>Загальна сума: ${total} грн</strong>`;
+    summaryDiv.innerHTML = html;
+  } else {
+    summaryDiv.innerHTML = "<p>Ваш кошик порожній.</p>";
+  }
+
+    </script>
+    </main>
+    <footer>
+        <div class="footercl">
+            <div class="site-links">
+                <h3 id="footer-links-title">Розділи сайту</h3>
+                <ul>
+                    <li><a href="head.html">головна</a></li>
+                    <li><a href="catalog.html">каталог</a></li>
+                    <li><a href="contact.html">контакти</a></li>
+                </ul>
+            </div>
+            <div class="contacts">
+                <h3 id="footer-visit-title">Завітайте</h3>
+                <ul>
+                    <li>📍м. Вінниця, вул. Келецька, 118</li>
+                    <li>📍м. Вінниця, вул. Соборна, 82</li>
+                </ul>
+            </div>
+            <div class="contact-info">
+                <h3>Зв'яжіться</h3>
+                <ul>
+                    <li>💌 0971382110</li>
+                    <li>💌 0971382111</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

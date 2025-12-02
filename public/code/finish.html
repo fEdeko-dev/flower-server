@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Flowers</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="script.js"></script>
+</head>
+<body id="page" class="no-scroll">
+    <header>
+        <div class="header">
+            <ul>
+                <li><a href="head.html">ГОЛОВНА</a></li>
+                <li><a href="catalog.html">КАТАЛОГ</a></li>
+                <li><a href="head.html">
+                    <img src="../img/logo.jpg" alt="Логотип">
+                </a></li>
+                <li><a href="cart.html">ЗАМОВИТИ</a></li>
+                <li><a href="contact.html">КОНТАКТИ</a></li>
+            </ul>
+        </div>
+    </header>  
+<main>
+<div class="bgfon">
+<br>
+<br>
+<br>
+<br>
+<h2>Вже телефонуємо...💕</h2>
+<img id="logofinish" src="/img/logo.jpg" alt="logo">
+</div> 
+<button id="back-btn" onclick="goBack()">змінити замовлення</button>
+
+  <footer>
+    <div class="footercl">
+        <div class="site-links">
+            <h3 id="footer-links-title">Розділи сайту</h3>
+            <ul>
+                <li><a href="head.html">головна</a></li>
+                <li><a href="catalog.html">каталог</a></li>
+                <li><a href="contact.html">контакти</a></li>
+            </ul>
+        </div>
+        <div class="contacts">
+            <h3 id="footer-visit-title">Завітайте</h3>
+            <ul>
+                <li>📍м. Вінниця, вул. Келецька, 118</li>
+                <li>📍м. Вінниця, вул. Соборна, 82</li>
+            </ul>
+        </div>
+        <div class="contact-info">
+            <h3>Зв'яжіться</h3>
+            <ul>
+                <li>💌 0971382110</li>
+                <li>💌 0971382111</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script>
+    function goBack() {
+    window.history.back();
+}
+    let inactivityTime = 5000; // 10 секунд
+    let timeout;
+    
+    function resetTimer() {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            window.location.href = "head.html";
+        }, inactivityTime);
+    }
+    
+    document.addEventListener("mousemove", resetTimer);
+    document.addEventListener("keydown", resetTimer);
+    document.addEventListener("touchstart", resetTimer);
+    document.addEventListener("click", resetTimer);
+    
+    resetTimer();
+    </script>
+</body>
+</html>
