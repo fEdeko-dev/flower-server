@@ -1,34 +1,14 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bloom Flowers</title>
-  <link rel="stylesheet" href="/css/styles.css">
-  <script>
-  </script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформлення замовлення</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body id="page">
-  <header>
-    <div class="header">
-      <ul>
-        <li><a href="head.html">ГОЛОВНА</a></li>
-        <li><a href="catalog.html">КАТАЛОГ</a></li>
-        <li>
-          <a href="head.html">
-            <img src="../img/logo.jpg" alt="Логотип" />
-          </a>
-        </li>
-        <li><a href="cart.html">ЗАМОВИТИ</a></li>
-        <li><a href="contact.html">КОНТАКТИ</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <!-- Всередині <main> -->
-<main>
-  <div class="bgfon">
+<body>
+  <div class="order-container">
+    <h2>Оформлення замовлення</h2>
     <form action="http://localhost:3000/submit-order" method="post" id="orderForm">
       <div class="form-group">
         <label for="name">Ваше ім'я:</label>
@@ -108,37 +88,5 @@
     window.location.href = "head.html";
   }
 </script>
-
-</main>
-
-
-
-
-<footer>
-  <div class="footercl">
-    <div class="site-links">
-      <h3 id="footer-links-title">Розділи сайту</h3>
-      <ul>
-        <li><a href="head.html">головна</a></li>
-        <li><a href="catalog.html">каталог</a></li>
-        <li><a href="contact.html">контакти</a></li>
-      </ul>
-    </div>
-    <div class="contacts">
-      <h3 id="footer-visit-title">Завітайте</h3>
-      <ul>
-        <li>📍м. Вінниця, вул. Келецька, 118</li>
-        <li>📍м. Вінниця, вул. Соборна, 82</li>
-      </ul>
-    </div>
-    <div class="contact-info">
-      <h3>Зв'яжіться</h3>
-      <ul>
-        <li>💌 0971382110</li>
-        <li>💌 0971382111</li>
-      </ul>
-    </div>
-  </div>
-</footer>
 </body>
 </html>
